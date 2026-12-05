@@ -2,6 +2,19 @@ import { Block, Props } from '@/core/Block';
 import { chatsController } from '@/controllers/ChatsController';
 import { Chat } from '@/types';
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => {
+    switch (char) {
+      case '&': return '&amp;';
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '"': return '&quot;';
+      case "'": return '&#39;';
+      default: return char;
+    }
+  });
+}
+
 interface ChatListProps extends Props {
   chats: Chat[];
   selectedChatIds: string[];
@@ -140,7 +153,7 @@ export class ChatList extends Block<ChatListProps> {
                 : '';
 
               return `
-                <div class="chat-item ${isSelected ? 'chat-item_active' : ''}" data-chat-id="${chat.id}">
+                <div class="chat-item ${isSelected ? 'chat-item_active' : ''}" data-chat-id="${escapeHtml(chat.id)}">
                   ${isSelectionMode ? `
                     <input 
                       type="checkbox" 
@@ -149,15 +162,15 @@ export class ChatList extends Block<ChatListProps> {
                     />
                   ` : ''}
                   ${chat.avatar
-                    ? `<img src="${chat.avatar}" alt="${chat.title}" class="chat-item__avatar" />`
+                    ? `<img src="${escapeHtml(chat.avatar)}" alt="${escapeHtml(chat.title)}" class="chat-item__avatar" />`
                     : '<div class="chat-item__avatar chat-item__avatar_empty"></div>'}
                   <div class="chat-item__content">
                     <div class="chat-item__header">
-                      <h3 class="chat-item__title">${chat.title}</h3>
+                      <h3 class="chat-item__title">${escapeHtml(chat.title)}</h3>
                       ${time ? `<span class="chat-item__time">${time}</span>` : ''}
                     </div>
                     <div class="chat-item__footer">
-                      <p class="chat-item__message">${chat.lastMessage?.text || 'Нет сообщений'}</p>
+                      <p class="chat-item__message">${escapeHtml(chat.lastMessage?.text || 'Нет сообщений')}</p>
                       ${unreadBadge}
                     </div>
                   </div>
