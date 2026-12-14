@@ -67,15 +67,21 @@ export class Login extends View {
   protected render(): DocumentFragment {
     const htmlString = template(
       `
-        <div class="page page_centered">
+        <div class="page page_centered auth-page auth-page_login">
           <div class="page__container">
-            <h1 class="page__title">Вход</h1>
+            <header class="auth-heading">
+              <span class="auth-heading__mark" aria-hidden="true">✉</span>
+              <p class="auth-heading__eyebrow">MESSENGER · УЧЕБНЫЙ ПРОЕКТ</p>
+              <h1 class="page__title">Вход</h1>
+              <p class="auth-heading__caption">Откройте учебный мессенджер.</p>
+            </header>
             <form class="form">
               <div class="input-wrapper">
-                <label class="input-label">Логин</label>
+                <label class="input-label" for="login-login">Логин</label>
                 <input 
                   type="text" 
-                  name="login" 
+                  name="login"
+                  id="login-login"
                   placeholder="Логин" 
                   class="input"
                 />
@@ -83,10 +89,11 @@ export class Login extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Пароль</label>
+                <label class="input-label" for="login-password">Пароль</label>
                 <input 
                   type="password" 
-                  name="password" 
+                  name="password"
+                  id="login-password"
                   placeholder="Пароль" 
                   class="input"
                   autocomplete="current-password"

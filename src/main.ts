@@ -1,4 +1,5 @@
 import './styles/index.css';
+import './styles/paper-auth.css';
 import { View } from './pages/View';
 import { Login } from './pages/Login';
 import { RegisterPage } from './pages/Register';

@@ -53,15 +53,21 @@ export class RegisterPage extends View {
   protected render(): DocumentFragment {
     const htmlString = template(
       `
-        <div class="page page_centered">
+        <div class="page page_centered auth-page auth-page_register">
           <div class="page__container">
-            <h1 class="page__title">Регистрация</h1>
+            <header class="auth-heading">
+              <span class="auth-heading__mark" aria-hidden="true">✉</span>
+              <p class="auth-heading__eyebrow">MESSENGER · УЧЕБНЫЙ ПРОЕКТ</p>
+              <h1 class="page__title">Регистрация</h1>
+              <p class="auth-heading__caption">Заполните данные для учебного профиля.</p>
+            </header>
             <form class="form">
               <div class="input-wrapper">
-                <label class="input-label">Имя</label>
+                <label class="input-label" for="register-first_name">Имя</label>
                 <input 
                   type="text" 
-                  name="first_name" 
+                  name="first_name"
+                  id="register-first_name"
                   placeholder="Имя" 
                   class="input"
                 />
@@ -69,10 +75,11 @@ export class RegisterPage extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Фамилия</label>
+                <label class="input-label" for="register-second_name">Фамилия</label>
                 <input 
                   type="text" 
-                  name="second_name" 
+                  name="second_name"
+                  id="register-second_name"
                   placeholder="Фамилия" 
                   class="input"
                 />
@@ -80,10 +87,11 @@ export class RegisterPage extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Логин</label>
+                <label class="input-label" for="register-login">Логин</label>
                 <input 
                   type="text" 
-                  name="login" 
+                  name="login"
+                  id="register-login"
                   placeholder="Логин" 
                   class="input"
                 />
@@ -91,10 +99,11 @@ export class RegisterPage extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Email</label>
+                <label class="input-label" for="register-email">Email</label>
                 <input 
                   type="email" 
-                  name="email" 
+                  name="email"
+                  id="register-email"
                   placeholder="Email" 
                   class="input"
                 />
@@ -102,10 +111,11 @@ export class RegisterPage extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Пароль</label>
+                <label class="input-label" for="register-password">Пароль</label>
                 <input 
                   type="password" 
-                  name="password" 
+                  name="password"
+                  id="register-password"
                   placeholder="Пароль" 
                   class="input"
                   autocomplete="new-password"
@@ -114,10 +124,11 @@ export class RegisterPage extends View {
               </div>
 
               <div class="input-wrapper">
-                <label class="input-label">Телефон</label>
+                <label class="input-label" for="register-phone">Телефон</label>
                 <input 
                   type="tel" 
-                  name="phone" 
+                  name="phone"
+                  id="register-phone"
                   placeholder="Телефон" 
                   class="input"
                 />
