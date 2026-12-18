@@ -120,25 +120,25 @@ export class CreateChatModal extends Block<CreateChatModalProps> {
           <div class="create-chat-modal__content">
             <div class="create-chat-modal__header">
               <h3>Создать новый чат</h3>
-              <button type="button" class="create-chat-modal__close">×</button>
+              <button type="button" class="create-chat-modal__close" aria-label="Закрыть окно создания чата">×</button>
             </div>
             <form class="create-chat-form">
               <div class="input-wrapper">
-                <label class="input-label">Название чата</label>
+                <label class="input-label" for="create-chat-title-${this.id}">Название чата</label>
                 <input 
                   type="text" 
-                  name="title" 
+                  name="title" id="create-chat-title-${this.id}" aria-describedby="create-chat-error-${this.id}" 
                   placeholder="Введите название чата" 
                   class="input"
                   required
                 />
-                <span class="input-error"></span>
+                <span class="input-error" id="create-chat-error-${this.id}" role="alert"></span>
               </div>
               <div class="input-wrapper">
-                <label class="input-label">Аватар (опционально)</label>
+                <label class="input-label" for="create-chat-avatar-${this.id}">Аватар (опционально)</label>
                 <input 
                   type="file" 
-                  name="avatar" 
+                  name="avatar" id="create-chat-avatar-${this.id}" 
                   accept="image/*"
                   class="input"
                 />
