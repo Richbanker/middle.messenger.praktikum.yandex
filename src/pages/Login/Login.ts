@@ -28,13 +28,6 @@ export class Login extends View {
         });
         
         if (isValid) {
-          const formData: Record<string, string> = {};
-          inputs.forEach((input) => {
-            formData[input.name] = input.value;
-          });
-          
-          console.log('Login form data:', formData);
-          
           const loginInput = form.querySelector<HTMLInputElement>('input[name="login"]');
           const login = loginInput?.value.trim() || 'user';
           const firstName = localStorage.getItem('profile_first_name') || 'Иван';

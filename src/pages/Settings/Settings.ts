@@ -17,11 +17,8 @@ export class Settings extends View {
         e.preventDefault();
         const inputs = form.querySelectorAll<HTMLInputElement>('input[name]');
         let isValid = true;
-        const formData: Record<string, string> = {};
         
         inputs.forEach((input) => {
-          const name = input.name;
-          formData[name] = input.value;
           const errorEl = input.closest('.input-wrapper')?.querySelector('.input-error');
           if (errorEl?.textContent) {
             isValid = false;
@@ -29,7 +26,6 @@ export class Settings extends View {
         });
         
         if (isValid) {
-          console.log('Settings form data:', formData);
           alert('Пароль успешно изменен!');
           form.reset();
         }

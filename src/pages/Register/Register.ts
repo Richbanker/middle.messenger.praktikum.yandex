@@ -29,8 +29,6 @@ export class RegisterPage extends View {
         });
         
         if (isValid) {
-          console.log('Register form data:', formData);
-          
           localStorage.setItem('profile_email', formData.email || '');
           localStorage.setItem('profile_login', formData.login || '');
           localStorage.setItem('profile_first_name', formData.first_name || '');
