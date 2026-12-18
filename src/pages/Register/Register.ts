@@ -2,6 +2,7 @@ import { View } from '../View';
 import { template } from '@/utils/template';
 import { attachFormValidation, validateField } from '@/utils/validation';
 import { Block } from '@/core/Block';
+import { navigateTo } from '@/utils/navigation';
 
 export class RegisterPage extends View {
   constructor() {
@@ -35,14 +36,7 @@ export class RegisterPage extends View {
           localStorage.setItem('profile_second_name', formData.second_name || '');
           localStorage.setItem('profile_phone', formData.phone || '');
           
-          const renderRoute = (window as Window & { renderRoute?: (pathname: string) => void }).renderRoute;
-          if (renderRoute) {
-            window.history.pushState(null, '', '/chats');
-            renderRoute('/chats');
-          } else {
-            window.history.pushState(null, '', '/chats');
-            window.dispatchEvent(new PopStateEvent('popstate'));
-          }
+          navigateTo('/chats');
         }
       });
     }

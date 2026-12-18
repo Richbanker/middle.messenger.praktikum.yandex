@@ -2,6 +2,7 @@ import { View } from '../View';
 import { template } from '@/utils/template';
 import { attachFormValidation, validateField } from '@/utils/validation';
 import { Block } from '@/core/Block';
+import { navigateTo } from '@/utils/navigation';
 import { store } from '@/core/store';
 import { User } from '@/types';
 
@@ -44,14 +45,7 @@ export class Login extends View {
           
           store.setState({ user });
           
-          const renderRoute = (window as Window & { renderRoute?: (pathname: string) => void }).renderRoute;
-          if (renderRoute) {
-            window.history.pushState(null, '', '/chats');
-            renderRoute('/chats');
-          } else {
-            window.history.pushState(null, '', '/chats');
-            window.dispatchEvent(new PopStateEvent('popstate'));
-          }
+          navigateTo('/chats');
         }
       });
     }
