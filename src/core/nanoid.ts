@@ -3,7 +3,7 @@ export function nanoid(size = 21): string {
   let id = '';
   let i = size;
   while (i--) {
-    id += alphabet[(Math.random() * 64) | 0];
+    id += alphabet[Math.floor(Math.random() * alphabet.length)];
   }
   return id;
 }
